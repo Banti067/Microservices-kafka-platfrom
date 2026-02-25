@@ -4,8 +4,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Service;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.kafka.notification.dto.NotificationDTO;
 import com.kafka.notification.service.NotificationService;
 
 @Service
@@ -14,23 +12,19 @@ public class KafkaConsumer {
 	@Autowired
 	NotificationService notifyService;
 
-	private final ObjectMapper objectMapper = new ObjectMapper();
 
-	@KafkaListener(topics = "registration-success", groupId = "notification-group")
-	public void consumerMessage(String message) {
+	@KafkaListener(topics = "user-registered-topic", groupId = "notification-group-1")
+    public void onRegistered(String message) {
+		notifyService.readNotification(message, "REGISTERED");
+    }
 
-		try {
-			// 🔹 Kafka gives STRING
-			// 🔹 Convert JSON String → DTO
-			NotificationDTO dto = objectMapper.readValue(message, NotificationDTO.class);
+    @KafkaListener(topics = "user-verification-pending-topic", groupId = "notification-group-2")
+    public void onVerificationPending(String message) {
+    	notifyService.readNotification(message, "VERIFICATION_PENDING");
+    }
 
-			// 🔹 Pass to service
-			notifyService.readNotification(dto);
-
-		} catch (Exception e) {
-			System.out.println("Kafka message parsing failed");
-			System.out.println("Message: " + message);
-			e.printStackTrace();
-		}
-	}
+    @KafkaListener(topics = "user-verified-topic", groupId = "notification-group-3")
+    public void onVerified(String message) {
+    	notifyService.readNotification(message, "VERIFIED");
+    }
 }

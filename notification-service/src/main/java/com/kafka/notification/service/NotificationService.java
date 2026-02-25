@@ -1,11 +1,11 @@
 package com.kafka.notification.service;
 
-import org.springframework.stereotype.Service;
+import java.util.Map;
 
-import com.kafka.notification.dto.NotificationDTO;
+import org.springframework.stereotype.Service;
 
 @Service
 public interface NotificationService {
 
-	public void readNotification(NotificationDTO notification);
+	 public void readNotification(String message, String status);
 }

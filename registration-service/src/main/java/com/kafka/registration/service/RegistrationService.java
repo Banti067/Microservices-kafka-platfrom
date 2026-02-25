@@ -7,8 +7,6 @@ import com.kafka.registration.dto.RegistrationDTO;
 @Service
 public interface RegistrationService {
 
-	public String userRegisterService(RegistrationDTO registerDTO ) ;
-		
-	
-	
+	public String userRegisterService(RegistrationDTO registerDTO);
+
 }
